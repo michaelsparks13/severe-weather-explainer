@@ -1,0 +1,39 @@
+import { AtmosphericFrame } from "@/components/layout/AtmosphericFrame";
+
+export const metadata = { title: "Lifting Air Parcels · Severe Weather Explainer" };
+
+<AtmosphericFrame
+  gradient="linear-gradient(180deg, #253040 0%, #1a2540 50%, #0b0e14 100%)"
+  glow={{ x: "20%", y: "15%", size: 500, color: "#7a9cc0" }}
+/>
+
+<ConceptLayout
+  kicker="Concept · Parcel Lifting"
+  title="A parcel of air is the simplest climate model we have."
+  dek="Follow one as it rises. Watch it cool at 9.8°C per kilometer until it saturates, then at the slower moist rate. The gap between what it does and what the surrounding air does is the whole story of whether a storm happens."
+  widget={<ParcelLifter />}
+  body={
+    <>
+      <p>
+        An **air parcel** is an imagined small volume of air that exchanges no heat or mass with its surroundings as it moves.<SourceCite code="ams-glossary-parcel" /> It's fictional, but it's the device meteorologists use to build every explanation of weather that involves rising air — which is to say, almost every explanation of weather.
+      </p>
+      <p>
+        When a parcel rises, atmospheric pressure drops with altitude, and the parcel expands. Expansion costs energy; the energy comes from the parcel's internal heat, so the parcel cools. When it is unsaturated, it cools at the **dry adiabatic lapse rate** of 9.8°C per kilometer — the fixed consequence of physics that doesn't care about humidity.<SourceCite code="ams-glossary-dalr" />
+      </p>
+      <p>
+        Keep lifting it, and eventually it cools to its dewpoint. Water vapor condenses. Condensation releases **latent heat** into the parcel, partially offsetting the cooling. From here up, the parcel cools at the slower **moist adiabatic lapse rate** — typically 5–6°C per kilometer, depending on temperature and moisture.<SourceCite code="ams-glossary-malr" />
+      </p>
+      <PullQuote>
+        The difference between the parcel's temperature and the surrounding air's temperature, integrated over height, is the atmosphere's energy reservoir. That integral has a name: CAPE.
+      </PullQuote>
+      <p>
+        In the heat dome chapter we run this backward: air *descending* inside a high-pressure ridge compresses adiabatically, warming at the dry rate. That's why the 2021 Pacific Northwest heat dome surface air could reach 121°F while the air at 5 km aloft was only moderately warm — the heating happened in the column, not at the source.
+      </p>
+    </>
+  }
+  sources={[
+    { code: "ams-glossary-parcel" },
+    { code: "ams-glossary-dalr" },
+    { code: "ams-glossary-malr" },
+  ]}
+/>
