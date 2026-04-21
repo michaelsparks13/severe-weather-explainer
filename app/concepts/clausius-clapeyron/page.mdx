@@ -1,0 +1,45 @@
+import { AtmosphericFrame } from "@/components/layout/AtmosphericFrame";
+
+export const metadata = { title: "Clausius-Clapeyron · Severe Weather Explainer" };
+
+<AtmosphericFrame
+  gradient="linear-gradient(180deg, #1a2540 0%, #4a3f6b 50%, #0b0e14 100%)"
+  glow={{ x: "80%", y: "25%", size: 450, color: "#ffb48a" }}
+/>
+
+<ConceptLayout
+  kicker="Concept · Clausius-Clapeyron"
+  title="The single most important equation for climate change and severe weather."
+  dek="Warmer air holds more water vapor. Not linearly — exponentially. At room temperature, the capacity grows about 7% for every degree Celsius of warming. This one fact links climate change to extreme precipitation, to deadlier heat, and to nearly every compound weather hazard."
+  widget={<ClausiusClapeyronChart />}
+  body={
+    <>
+      <p>
+        **Saturation vapor pressure** is the amount of water vapor a given volume of air can hold before the excess starts to condense. Thermodynamics fixes how this quantity depends on temperature — and the dependence is exponential.<SourceCite code="bolton1980" />
+      </p>
+      <p>
+        Drag the slider above. Notice that the curve is barely visible near 0°C, but steep and growing faster by 30°C. A tropical atmosphere at 30°C can hold **more than six times** the water vapor of a subfreezing Arctic atmosphere at -10°C. This is why the wet season is wet and the dry season is dry, before you even account for wind patterns.
+      </p>
+      <p>
+        In a warming climate, the relevant number is the **per-degree scaling**: the saturation vapor pressure increases by about 7% for every degree Celsius of warming near present surface temperatures.<SourceCite code="ipcc-ar6-wg1-ch8" /> That 7% shows up again and again — in projected extreme precipitation trends, in atmospheric river intensification, in the greenhouse water-vapor feedback that amplifies CO₂ forcing.
+      </p>
+      <h3>The wet-bulb connection</h3>
+      <p>
+        The same curve explains why humid heat is deadly. Your body cools itself by evaporating sweat — a process whose effectiveness depends on the air's capacity to *receive* more water vapor. When temperature rises and humidity rises with it, the **wet-bulb temperature** — the coolest surface reachable by evaporation — rises faster than air temperature alone would suggest.
+      </p>
+      <WetBulbWidget />
+      <p>
+        Above a wet-bulb of 35°C, no human can survive outdoor exposure for more than a few hours, regardless of hydration or shade.<SourceCite code="raymond2020" /> The Pacific Northwest Heat Dome of 2021 did not cross this theoretical threshold in most places — but it got close enough that buildings designed for a mild maritime climate couldn't cool down overnight, and the elderly died by the hundreds.
+      </p>
+      <PullQuote attribution="Raymond, Matthews & Horton, 2020">
+        Extreme humid heat has more than doubled in frequency since 1979 — and such conditions may become common outside the tropics within decades.
+      </PullQuote>
+    </>
+  }
+  sources={[
+    { code: "bolton1980", note: "Saturation vapor pressure formula used in the chart." },
+    { code: "stull2011", note: "Wet-bulb temperature approximation." },
+    { code: "raymond2020", note: "Extreme humid heat emergence." },
+    { code: "ipcc-ar6-wg1-ch8" },
+  ]}
+/>

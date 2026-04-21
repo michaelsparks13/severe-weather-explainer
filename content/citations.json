@@ -45,5 +45,40 @@
     "title": "Moist Adiabatic Lapse Rate",
     "venue": "AMS Glossary of Meteorology",
     "url": "https://glossary.ametsoc.org/wiki/Moist-adiabatic_lapse_rate"
+  },
+  "bolton1980": {
+    "id": "bolton1980",
+    "kind": "paper",
+    "authors": ["Bolton, D."],
+    "year": 1980,
+    "title": "The Computation of Equivalent Potential Temperature",
+    "venue": "Monthly Weather Review",
+    "url": "https://doi.org/10.1175/1520-0493(1980)108<1046:TCOEPT>2.0.CO;2"
+  },
+  "stull2011": {
+    "id": "stull2011",
+    "kind": "paper",
+    "authors": ["Stull, R."],
+    "year": 2011,
+    "title": "Wet-Bulb Temperature from Relative Humidity and Air Temperature",
+    "venue": "Journal of Applied Meteorology and Climatology",
+    "url": "https://doi.org/10.1175/JAMC-D-11-0143.1"
+  },
+  "raymond2020": {
+    "id": "raymond2020",
+    "kind": "paper",
+    "authors": ["Raymond, C.", "Matthews, T.", "Horton, R. M."],
+    "year": 2020,
+    "title": "The emergence of heat and humidity too severe for human tolerance",
+    "venue": "Science Advances",
+    "url": "https://doi.org/10.1126/sciadv.aaw1838"
+  },
+  "ipcc-ar6-wg1-ch8": {
+    "id": "ipcc-ar6-wg1-ch8",
+    "kind": "agency-report",
+    "title": "IPCC AR6 WG1 Chapter 8 — Water Cycle Changes",
+    "year": 2021,
+    "venue": "IPCC",
+    "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/"
   }
 }
