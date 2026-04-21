@@ -80,5 +80,55 @@
     "year": 2021,
     "venue": "IPCC",
     "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/"
+  },
+  "bluestein2013": {
+    "id": "bluestein2013",
+    "kind": "paper",
+    "authors": ["Bluestein, H. B."],
+    "year": 2013,
+    "title": "Severe Convective Storms and Tornadoes: Observations and Dynamics",
+    "venue": "Springer",
+    "url": "https://doi.org/10.1007/978-3-642-05381-8",
+    "note": "Authoritative textbook; covers the 2011 Joplin EF5 mesocyclone dynamics."
+  },
+  "markowski-richardson-2010": {
+    "id": "markowski-richardson-2010",
+    "kind": "book",
+    "authors": ["Markowski, P.", "Richardson, Y."],
+    "year": 2010,
+    "title": "Mesoscale Meteorology in Midlatitudes",
+    "venue": "Wiley-Blackwell",
+    "url": "https://www.wiley.com/en-us/Mesoscale+Meteorology+in+Midlatitudes-p-9780470742136",
+    "note": "Standard reference for supercell dynamics, helicity, and tornadogenesis."
+  },
+  "spc-storm-reports-2011-05-22": {
+    "id": "spc-storm-reports-2011-05-22",
+    "kind": "dataset",
+    "title": "SPC storm reports, 22 May 2011",
+    "venue": "NOAA Storm Prediction Center",
+    "url": "https://www.spc.noaa.gov/climo/reports/110522_rpts.html"
+  },
+  "iem-raob-ksgf-12z": {
+    "id": "iem-raob-ksgf-12z",
+    "kind": "dataset",
+    "title": "RAOB sounding, KSGF (Springfield, MO) 12Z 22 May 2011",
+    "venue": "Iowa Environmental Mesonet archive",
+    "url": "https://mesonet.agron.iastate.edu/archive/raob/"
+  },
+  "nws-joplin-service-assessment": {
+    "id": "nws-joplin-service-assessment",
+    "kind": "agency-report",
+    "authors": ["NWS"],
+    "year": 2011,
+    "title": "NWS Central Region Service Assessment: Joplin, Missouri Tornado — May 22, 2011",
+    "venue": "National Weather Service",
+    "url": "https://www.weather.gov/media/publications/assessments/Joplin_tornado.pdf"
+  },
+  "nexrad-composite-iem": {
+    "id": "nexrad-composite-iem",
+    "kind": "dataset",
+    "title": "NEXRAD CONUS composite reflectivity, 22 May 2011",
+    "venue": "Iowa Environmental Mesonet archive",
+    "url": "https://mesonet.agron.iastate.edu/archive/data/2011/05/22/GIS/uscomp/"
   }
 }
