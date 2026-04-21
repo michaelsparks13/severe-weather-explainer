@@ -18,7 +18,7 @@ export const V1_STORMS: LandingStormSummary[] = [
     dek: "The day a rotating thunderstorm became an EF5 tornado and tore a 22-mile seam through the city.",
     href: "/storms/joplin-2011",
     gradient: "linear-gradient(160deg, #c8cb8a 0%, #4a3f6b 40%, #0b0e14 100%)",
-    available: false,
+    available: true,
   },
   {
     id: "heat-dome",
