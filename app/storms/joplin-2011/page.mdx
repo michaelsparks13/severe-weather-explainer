@@ -33,4 +33,33 @@ This is the classic **dryline severe weather pattern**: a deep mid-level shortwa
 
 </StormAct>
 
+<StormAct id="act-2" numeral="II" title="Ingredients Come Together" kicker="Morning, 22 May · dewpoints surge north from the Gulf">
+
+Severe convection requires four ingredients: **moisture, instability, lift, and wind shear**. On the morning of 22 May, all four were assembling over the central plains.
+
+**Moisture** was arriving from the south — Gulf air with surface dewpoints climbing through the 60s and into the 70s °F across southern Missouri by mid-morning.<SourceCite code="nws-joplin-service-assessment" /> **Wind shear** was abundant; the same 500 hPa trough providing lift was also producing 40+ knot southwesterly flow aloft while surface winds were southeasterly, giving deep-layer shear that would turn any storm that formed into a rotating one.
+
+The 12Z sounding from Springfield, MO — upwind of Joplin — shows the unresolved tension.
+
+<SkewTDiagram sounding={iemSounding} />
+
+Surface-based CAPE from the 12Z profile is modest because the boundary layer is still partly stable from the overnight inversion. But notice the warm bulge in the environmental temperature curve near 800 hPa — that's the **cap**. Below it, moist air is trapped. Above it, the atmosphere is dry-adiabatic and cold. The cap holds.
+
+<DataReadout
+  rows={[
+    { label: "Station", value: "KSGF (Springfield, MO)" },
+    { label: "Valid time", value: "1200 UTC 22 May 2011" },
+    { label: "Surface T / Td", value: `${iemSounding.levels[0].t_c.toFixed(1)} / ${iemSounding.levels[0].td_c.toFixed(1)} °C` },
+    { label: "Cap strength (CIN)", value: "moderate — will erode by 21Z" },
+  ]}
+/>
+
+By afternoon, surface heating will warm the lowest few hundred meters enough to overcome the cap. CAPE calculated against an afternoon-modified parcel — warmer, more moist at the surface — approaches 3000–4500 J/kg, in the range of the most explosive convective environments seen in the central plains.<SourceCite code="iem-raob-ksgf-12z" />
+
+<p className="text-sm font-sans text-white/70 mt-8">
+  New to reading a Skew-T? <a href="/concepts/stability" className="underline decoration-dotted hover:text-white">The stability concept card</a> walks through what CAPE, LFC, and the cap mean.
+</p>
+
+</StormAct>
+
 </main>
