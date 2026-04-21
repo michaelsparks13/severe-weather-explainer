@@ -1,0 +1,36 @@
+import { JOPLIN_ACTS } from "@/content/joplin-acts";
+import iemSounding from "@/content/soundings/ksgf-2011-05-22-12z.iem.json";
+import radarManifest from "@/public/data/joplin/radar/manifest.json";
+
+export const metadata = {
+  title: "Supercell Genesis — Joplin, 22 May 2011 · Severe Weather Explainer",
+  description: "The atmospheric biography of the Joplin EF5 tornado.",
+};
+
+<ChapterBackground keyframes={JOPLIN_ACTS} glow={{ x: "20%", y: "12%", size: 500, color: "#ffe4a0" }} />
+
+<main className="relative text-white">
+
+<header className="px-6 md:px-12 pt-24 pb-16 max-w-4xl mx-auto">
+  <Kicker numeral="I" label="A tornado biography" className="mb-6 text-white/70" />
+  <h1 className="font-serif font-semibold text-5xl md:text-7xl leading-[1.0] mb-8 max-w-3xl">
+    Supercell Genesis
+  </h1>
+  <p className="font-serif italic text-xl md:text-2xl max-w-2xl text-white/80 leading-snug">
+    An EF5 tornado tore a 22-mile seam through Joplin, Missouri on the afternoon of 22 May 2011. 158 people died. This is what the atmosphere was doing in the days, hours, and minutes before.
+  </p>
+</header>
+
+<StormAct id="act-1" numeral="I" title="The Setup" kicker="Days before · 500 mb trough digs into the Rockies">
+
+A severe weather outbreak in Tornado Alley rarely arrives without warning from the upper atmosphere. Two days before the Joplin tornado, a **deep trough** at the 500 hPa pressure surface dug into the Rockies and began to swing eastward across the central plains.<SourceCite code="nws-joplin-service-assessment" /> At the surface, a low-pressure center formed over western Kansas. The surface cyclone pulled warm, moisture-rich air north from the Gulf of Mexico. The upper-level trough provided the lift.
+
+This is the classic **dryline severe weather pattern**: a deep mid-level shortwave trough, a surface low to the west of the threat area, and a north-south boundary between moist Gulf air and dry continental air somewhere over the Texas/Oklahoma Panhandle. On the moist side of that boundary, the atmosphere stores convective energy through the morning and early afternoon — capped from below by a thin layer of warmer air aloft — until surface heating or boundary-layer convergence breaks the cap.<SourceCite code="markowski-richardson-2010" />
+
+<PullQuote attribution="NWS Joplin Service Assessment, 2011">
+  By 22 May, the combination of strong deep-layer shear and extreme surface-based instability made it one of the most dangerous synoptic setups of the spring.
+</PullQuote>
+
+</StormAct>
+
+</main>
