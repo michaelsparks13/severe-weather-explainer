@@ -1,0 +1,89 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "hand-traced fallback \u2014 approximate EF3+ spine from published NWS damage survey maps",
+    "refresh": "re-run build-joplin-damage-path.py once an authoritative URL is available"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ef": 5,
+        "label": "EF5 core \u2014 22nd & Maiden Lane \u2192 St. John's Hospital"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -94.547,
+            37.062
+          ],
+          [
+            -94.527,
+            37.064
+          ],
+          [
+            -94.51,
+            37.068
+          ],
+          [
+            -94.494,
+            37.072
+          ],
+          [
+            -94.477,
+            37.076
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ef": 4,
+        "label": "EF4 \u2014 eastern Joplin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -94.477,
+            37.076
+          ],
+          [
+            -94.455,
+            37.08
+          ],
+          [
+            -94.434,
+            37.084
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ef": 3,
+        "label": "EF3 \u2014 eastern outskirts"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -94.434,
+            37.084
+          ],
+          [
+            -94.41,
+            37.087
+          ],
+          [
+            -94.385,
+            37.09
+          ]
+        ]
+      }
+    }
+  ]
+}
