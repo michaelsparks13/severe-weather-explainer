@@ -21,7 +21,7 @@ export default function AboutPage() {
             This site is an experiment in what science journalism can look like when every claim is traceable, every interactive widget is grounded in peer-reviewed physics, and the visual language is as much a part of the argument as the text.
           </p>
           <p>
-            All imagery is in the public domain or Creative Commons: NASA Worldview, NOAA / NWS damage surveys, the Wikimedia Commons, and the author's own diagrams. All weather data — soundings, radar, gridded reanalysis — is pre-processed once from its original sources (IEM, NOAA, Copernicus CDS) and served as static assets. The single exception is the "Try your area" button on the stability concept card, which fetches a live sounding from the Iowa Environmental Mesonet on request.
+            All imagery is in the public domain or Creative Commons: NASA Worldview, NOAA / NWS damage surveys, the Wikimedia Commons, and the author&apos;s own diagrams. All weather data — soundings, radar, gridded reanalysis — is pre-processed once from its original sources (IEM, NOAA, Copernicus CDS) and served as static assets. The single exception is the &ldquo;Try your area&rdquo; button on the stability concept card, which fetches a live sounding from the Iowa Environmental Mesonet on request.
           </p>
           <p>
             This is V1. Two full storm chapters — a 2011 supercell tornado and a 2021 compound heat dome — are in production; three interactive concept cards are live now. Five more storms are planned; see the landing page.

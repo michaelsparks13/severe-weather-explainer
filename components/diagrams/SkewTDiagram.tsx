@@ -23,7 +23,7 @@ export function SkewTDiagram({ sounding, width = 560, height = 620 }: SkewTProps
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
-  const { parcel, cape, lfc, el, xT, yP, skewX } = useMemo(() => {
+  const { parcel, cape, lfc, el, yP, skewX } = useMemo(() => {
     const surface = sounding.levels[0];
     const xT = d3.scaleLinear().domain([-40, 40]).range([0, innerW]);
     const yP = d3.scaleLog().domain([1050, 100]).range([innerH, 0]);
@@ -49,7 +49,6 @@ export function SkewTDiagram({ sounding, width = 560, height = 620 }: SkewTProps
       }),
       lfc: findLFC(parcel),
       el: findEL(parcel),
-      xT,
       yP,
       skewX,
     };
