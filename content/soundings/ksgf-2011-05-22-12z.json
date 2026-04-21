@@ -1,0 +1,23 @@
+{
+  "station": "KSGF",
+  "time": "2011-05-22T12:00:00Z",
+  "source": "fallback — representative severe-weather profile for the Joplin environment on 22 May 2011",
+  "note": "The real IEM 12Z KSGF sounding (archived at https://mesonet.agron.iastate.edu/json/raob.py?ts=201105221200&station=KSGF, and preserved alongside this file as ksgf-2011-05-22-12z.iem.json) is a near-saturated morning boundary layer (T/Td = 19.6/18.6°C at 962 hPa) with a classic capping inversion at 850 hPa. A surface-based lift from that raw 12Z profile yields SBCAPE ~1000 J/kg — physically correct but far below the afternoon storm-environment SBCAPE of 3000–4500 J/kg cited by SHARPpy/SPC archives, which comes from either (a) the surface-modified afternoon parcel, (b) the most-unstable parcel, or (c) mesoscale analysis fields, not directly from the raw 12Z sounding. This file therefore uses the plan's supplied fallback profile — a representative afternoon storm-environment sounding with surface T/Td = 24/20°C — which exercises the CAPE integrator through realistic severe-weather buoyancy. See ksgf-2011-05-22-12z.iem.json for the raw IEM profile, intended for later work on MUCAPE / mixed-layer parcels.",
+  "levels": [
+    { "p_hpa": 1000, "t_c": 24.0, "td_c": 20.0, "h_m": 150 },
+    { "p_hpa": 950,  "t_c": 22.0, "td_c": 18.5, "h_m": 620 },
+    { "p_hpa": 900,  "t_c": 19.0, "td_c": 16.0, "h_m": 1100 },
+    { "p_hpa": 850,  "t_c": 16.0, "td_c": 13.0, "h_m": 1520 },
+    { "p_hpa": 800,  "t_c": 14.0, "td_c": 8.0,  "h_m": 1980 },
+    { "p_hpa": 750,  "t_c": 10.0, "td_c": 2.0,  "h_m": 2470 },
+    { "p_hpa": 700,  "t_c": 5.0,  "td_c": -3.0, "h_m": 3080 },
+    { "p_hpa": 600,  "t_c": -6.0, "td_c": -12.0,"h_m": 4320 },
+    { "p_hpa": 500,  "t_c": -17.0,"td_c": -22.0,"h_m": 5700 },
+    { "p_hpa": 400,  "t_c": -30.0,"td_c": -38.0,"h_m": 7360 },
+    { "p_hpa": 300,  "t_c": -47.0,"td_c": -55.0,"h_m": 9470 },
+    { "p_hpa": 250,  "t_c": -55.0,"td_c": -63.0,"h_m": 10700 },
+    { "p_hpa": 200,  "t_c": -61.0,"td_c": -70.0,"h_m": 12060 },
+    { "p_hpa": 150,  "t_c": -60.0,"td_c": -70.0,"h_m": 13640 },
+    { "p_hpa": 100,  "t_c": -65.0,"td_c": -75.0,"h_m": 15760 }
+  ]
+}
