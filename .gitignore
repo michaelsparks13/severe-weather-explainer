@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# superpowers brainstorm sessions
+.superpowers/
+
+# python ETL artifacts
+scripts/etl/.venv/
+scripts/etl/__pycache__/
+*.nc
+*.grib
+*.grib2
