@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a1810"></stop>
+      <stop offset="30%" stop-color="#5c2412"></stop>
+      <stop offset="65%" stop-color="#8a3818"></stop>
+      <stop offset="100%" stop-color="#c06820"></stop>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.75" r="0.4">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.9"></stop>
+      <stop offset="40%" stop-color="#f09040" stop-opacity="0.4"></stop>
+      <stop offset="100%" stop-color="#c06820" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency="0.8" numOctaves="2" seed="3"></feTurbulence>
+      <feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0.15 0"></feColorMatrix>
+      <feComposite in2="SourceGraphic" operator="in"></feComposite>
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#sky)"></rect>
+  <ellipse cx="400" cy="900" rx="320" ry="200" fill="url(#sun)"></ellipse>
+  <g opacity="0.35" fill="#1a0808">
+    <path d="M 0 1050 Q 100 1040 200 1055 Q 320 1065 450 1050 Q 580 1040 700 1055 L 800 1050 L 800 1200 L 0 1200 Z"></path>
+    <path d="M 0 1100 Q 150 1090 300 1100 Q 500 1110 700 1100 L 800 1100 L 800 1200 L 0 1200 Z" opacity="0.6"></path>
+  </g>
+  <g opacity="0.2" fill="#ffddaa">
+    <ellipse cx="200" cy="400" rx="180" ry="40"></ellipse>
+    <ellipse cx="600" cy="500" rx="220" ry="50"></ellipse>
+    <ellipse cx="400" cy="300" rx="150" ry="35"></ellipse>
+  </g>
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.5"></rect>
+  <g font-family="JetBrains Mono, monospace" fill="rgba(255,220,180,0.35)" font-size="12" letter-spacing="3">
+    <text x="30" y="40">[ PLACEHOLDER ]</text>
+    <text x="30" y="1170">HERO · smoke-filled PNW sky</text>
+  </g>
+</svg>

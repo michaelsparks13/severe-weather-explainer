@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1218"></stop>
+      <stop offset="50%" stop-color="#2a1a22"></stop>
+      <stop offset="100%" stop-color="#4a2818"></stop>
+    </linearGradient>
+    <radialGradient id="swirl" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#d06030" stop-opacity="0.5"></stop>
+      <stop offset="50%" stop-color="#7a2818" stop-opacity="0.3"></stop>
+      <stop offset="100%" stop-color="#1a0808" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"></rect>
+  <ellipse cx="300" cy="400" rx="260" ry="220" fill="url(#swirl)"></ellipse>
+  <g fill="none" stroke="#ffb060" stroke-width="1" opacity="0.4">
+    <path d="M 100 400 Q 200 300 300 400 Q 400 500 500 400"></path>
+    <path d="M 100 450 Q 200 350 300 450 Q 400 550 500 450" opacity="0.6"></path>
+    <path d="M 100 500 Q 200 400 300 500 Q 400 600 500 500" opacity="0.4"></path>
+  </g>
+  <g fill="none" stroke="#ff9050" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.55">
+    <ellipse cx="300" cy="400" rx="80" ry="50"></ellipse>
+    <ellipse cx="300" cy="400" rx="140" ry="90"></ellipse>
+    <ellipse cx="300" cy="400" rx="200" ry="140"></ellipse>
+  </g>
+  <g font-family="JetBrains Mono, monospace" fill="rgba(255,200,140,0.55)" font-size="10" letter-spacing="2">
+    <text x="20" y="30">[ UPPER-LEVEL ANALYSIS · 500 mb ]</text>
+    <text x="20" y="780">OMEGA BLOCK · June 26 2021</text>
+    <text x="580" y="30" text-anchor="end">597 dam</text>
+  </g>
+</svg>

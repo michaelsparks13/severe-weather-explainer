@@ -28,7 +28,7 @@ export const V1_STORMS: LandingStormSummary[] = [
     dek: "A dome of high pressure pinned over British Columbia. Temperatures five standard deviations past anything recorded before. A town lost to fire within 48 hours.",
     href: "/storms/heat-dome-2021",
     gradient: "linear-gradient(160deg, #f2d4b8 0%, #a04240 55%, #3c1c2a 100%)",
-    available: false,
+    available: true,
   },
 ];
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="shore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a3a48"></stop>
+      <stop offset="40%" stop-color="#1a2a38"></stop>
+      <stop offset="70%" stop-color="#3a2a20"></stop>
+      <stop offset="100%" stop-color="#2a1a14"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#shore)"></rect>
+  
+  <rect width="600" height="320" fill="#1a2a38" opacity="0.6"></rect>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#5a6a78" stroke-width="0.5" opacity="0.5"></line>
+  
+  <g fill="#1a0e08" opacity="0.9">
+    <ellipse cx="120" cy="560" rx="90" ry="30"></ellipse>
+    <ellipse cx="320" cy="600" rx="140" ry="40"></ellipse>
+    <ellipse cx="500" cy="580" rx="100" ry="32"></ellipse>
+    <ellipse cx="200" cy="680" rx="110" ry="35"></ellipse>
+    <ellipse cx="450" cy="720" rx="130" ry="40"></ellipse>
+  </g>
+  
+  <g fill="#d8c4a0" opacity="0.55">
+    <circle cx="100" cy="555" r="2"></circle>
+    <circle cx="120" cy="560" r="1.5"></circle>
+    <circle cx="145" cy="550" r="2"></circle>
+    <circle cx="300" cy="595" r="2"></circle>
+    <circle cx="340" cy="610" r="1.5"></circle>
+    <circle cx="380" cy="600" r="2"></circle>
+    <circle cx="480" cy="575" r="1.5"></circle>
+    <circle cx="520" cy="590" r="2"></circle>
+    <circle cx="180" cy="680" r="1.5"></circle>
+    <circle cx="230" cy="690" r="2"></circle>
+    <circle cx="420" cy="720" r="1.5"></circle>
+    <circle cx="470" cy="715" r="2"></circle>
+    <circle cx="510" cy="730" r="1.5"></circle>
+  </g>
+  
+  <rect y="180" width="600" height="140" fill="#8a7050" opacity="0.15"></rect>
+  <g font-family="JetBrains Mono, monospace" fill="rgba(216,196,160,0.55)" font-size="10" letter-spacing="2">
+    <text x="20" y="30">[ PLACEHOLDER · INTERTIDAL ]</text>
+    <text x="20" y="780">Salish Sea · post-dome low tide</text>
+  </g>
+</svg>

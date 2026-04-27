@@ -1,0 +1,488 @@
+/* THE DOME — card-stream scrollytelling, scoped under .the-dome */
+
+.the-dome {
+  --bg-0: #0a0806;
+  --bg-1: #141009;
+  --ink-0: #f5e8d0;
+  --ink-1: #d8c4a0;
+  --ink-2: #9a8668;
+  --ink-3: #5a4a34;
+  --accent-hue: 30;
+  --ember: oklch(0.65 0.18 var(--accent-hue));
+  --ember-deep: oklch(0.45 0.15 var(--accent-hue));
+  --ember-dim: oklch(0.35 0.08 var(--accent-hue));
+  --serif: var(--the-dome-serif), "Spectral", Georgia, serif;
+  --sans: var(--the-dome-sans), "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: var(--the-dome-mono), "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  position: fixed;
+  inset: 0;
+  background: var(--bg-0);
+  color: var(--ink-0);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+.the-dome *,
+.the-dome *::before,
+.the-dome *::after {
+  box-sizing: border-box;
+}
+
+.the-dome .world-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--bg-0);
+  transition: opacity 600ms ease;
+}
+.the-dome .world-viewport.is-hero {
+  opacity: 0;
+}
+.the-dome .world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2400px;
+  height: 1600px;
+  transition:
+    transform 2000ms cubic-bezier(0.65, 0, 0.2, 1),
+    opacity 700ms ease;
+  will-change: transform;
+}
+.the-dome .world.is-dim {
+  opacity: 0.15;
+}
+.the-dome .world-map,
+.the-dome .heat-dome-svg,
+.the-dome .world-cities {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.the-dome .world-cities {
+  pointer-events: none;
+}
+.the-dome .world-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 25%, rgba(10, 8, 6, 0.65) 95%),
+    linear-gradient(to top, rgba(10, 8, 6, 0.55) 0%, transparent 40%);
+}
+
+.the-dome .scroller {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.the-dome .scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.the-dome .card-section {
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10vh 14px 18vh;
+  pointer-events: none;
+}
+.the-dome .card-section-hero {
+  min-height: 100vh;
+  padding: 0;
+  align-items: stretch;
+}
+.the-dome .card-section-image {
+  min-height: 95vh;
+  align-items: flex-end;
+  justify-content: center;
+}
+.the-dome .card-section-title {
+  min-height: 90vh;
+  padding-top: 25vh;
+  align-items: flex-end;
+}
+.the-dome .card-section-body {
+  min-height: 70vh;
+}
+.the-dome .card-section-term {
+  min-height: 75vh;
+}
+.the-dome .card-section-stats {
+  min-height: 80vh;
+}
+
+.the-dome .card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 280px;
+  background: rgba(10, 8, 6, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 232, 208, 0.06);
+  border-radius: 3px;
+  padding: 14px 16px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 550ms ease,
+    transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+.the-dome .card.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: rgba(245, 232, 208, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.the-dome .card-hero {
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100vh;
+  opacity: 1;
+  transform: none;
+}
+.the-dome .hero-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.the-dome .hero-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.the-dome .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(10, 8, 6, 0.1) 30%, rgba(10, 8, 6, 0.85) 100%),
+    linear-gradient(to bottom, rgba(10, 8, 6, 0.5) 0%, transparent 30%, transparent 70%, rgba(10, 8, 6, 0.8) 100%);
+}
+.the-dome .hero-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+.the-dome .hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 16px;
+}
+.the-dome .hero-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(72px, 14vw, 168px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+  color: var(--ink-0);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+.the-dome .hero-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(14px, 1.6vw, 20px);
+  line-height: 1.45;
+  color: var(--ink-1);
+  max-width: 36ch;
+}
+.the-dome .hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  animation: heroBob 2.4s ease-in-out infinite;
+}
+@keyframes heroBob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, 6px);
+    opacity: 1;
+  }
+}
+
+@keyframes domeWave {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.the-dome .card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(245, 232, 208, 0.12);
+}
+.the-dome .c-chapter {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ember);
+  line-height: 1;
+}
+.the-dome .c-kicker {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  flex: 1;
+}
+.the-dome .c-date {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.the-dome .c-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.08;
+  letter-spacing: -0.3px;
+  margin: 0 0 8px;
+  color: var(--ink-0);
+  text-wrap: balance;
+}
+.the-dome .c-dek {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ember);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.the-dome .c-body {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-1);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.the-dome .card-term {
+  border-left: 2px solid var(--ember);
+  background: rgba(196, 61, 24, 0.1);
+}
+.the-dome .c-term-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 6px;
+}
+.the-dome .c-term-word {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-0);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.the-dome .c-term-def {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-1);
+}
+
+.the-dome .c-stats-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.the-dome .c-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(245, 232, 208, 0.1);
+  border: 1px solid rgba(245, 232, 208, 0.08);
+}
+.the-dome .c-stat {
+  background: rgba(10, 8, 6, 0.7);
+  padding: 10px 12px;
+}
+.the-dome .c-stat-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 3px;
+}
+.the-dome .c-stat-value {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ember);
+  line-height: 1.1;
+}
+.the-dome .c-stat-note {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  letter-spacing: 0.8px;
+}
+
+.the-dome .card-image {
+  max-width: 320px;
+  padding: 0;
+  background: #000;
+  border: none;
+}
+.the-dome .c-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.the-dome .c-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.the-dome .c-figure figcaption {
+  padding: 10px 14px 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-1);
+  background: rgba(10, 8, 6, 0.95);
+}
+
+.the-dome .card-cross-section {
+  max-width: 360px;
+}
+.the-dome .cross-section {
+  margin: 0;
+}
+.the-dome .cs-caption {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.the-dome .cs-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.the-dome .back-link {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 40;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-1);
+  text-decoration: none;
+  padding: 8px 12px;
+  background: rgba(10, 8, 6, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 232, 208, 0.1);
+  border-radius: 3px;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+.the-dome .back-link:hover {
+  color: var(--ember);
+  border-color: rgba(245, 232, 208, 0.2);
+  background: rgba(10, 8, 6, 0.8);
+}
+
+@media (min-width: 720px) {
+  .the-dome .card {
+    max-width: 340px;
+  }
+  .the-dome .card-image {
+    max-width: 460px;
+  }
+  .the-dome .card-cross-section {
+    max-width: 520px;
+  }
+  .the-dome .card-section {
+    padding: 10vh 48px 18vh;
+  }
+  .the-dome .c-title {
+    font-size: 30px;
+  }
+  .the-dome .c-dek {
+    font-size: 14.5px;
+  }
+  .the-dome .c-body,
+  .the-dome .c-term-def {
+    font-size: 14.5px;
+  }
+  .the-dome .c-stat-value {
+    font-size: 20px;
+  }
+}
